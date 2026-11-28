@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HUTECH Cloud Lab · Demo Triển Khai Vercel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="vercel-mark" aria-hidden="true">▲</span>
+        <div>
+          <div class="brand-title">HUTECH Cloud Lab</div>
+          <div class="brand-sub">Khoa CNTT · Công cụ &amp; Môi trường Phát triển Phần mềm</div>
+        </div>
+      </div>
+      <div class="env-pill" id="envBadge">
+        <span class="dot"></span>
+        <span id="envBadgeText">Đang kiểm tra môi trường...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =================================================================
+         KHU VỰC DỄ CHỈNH SỬA KHI DEMO CI/CD TRÊN LỚP!
+         Thử sửa phiên bản v1.0 -> v2.0 hoặc tên nhóm rồi git push lên GitHub,
+         sau ~15 giây tải lại trang web để thấy Vercel tự động cập nhật!
+    ================================================================== -->
+    <section class="hero">
+      <div class="version-chip">
+        <span>Bài 8 · Nền tảng Đám mây (PaaS)</span>
+        <span class="sep">•</span>
+        <strong id="demoVersion">Phiên bản Demo v1.0</strong>
+      </div>
+      <h1>Triển khai ứng dụng Web lên <span class="gradient-text">Cloud Vercel</span></h1>
+      <p class="hero-desc" id="heroSubtitle">
+        Ứng dụng minh họa triển khai thực tế không cần cấu hình server: Frontend tĩnh phân phối qua
+        <strong>Global Edge Network</strong> kết hợp backend <strong>Serverless API</strong> chạy trực tiếp trên Cloud.
+      </p>
+      <div class="hero-meta">
+        <span>GVHD: <strong>ThS. Bùi Phú Khuyên</strong></span>
+        <span>Thực hiện: <strong>Nhóm 7</strong></span>
+      </div>
+      <div class="team-strip" aria-label="Thành viên Nhóm 7">
+        <span class="member-chip"><strong>2410060273</strong> · Lê Minh Đạt</span>
+        <span class="member-chip"><strong>2410060238</strong> · Phan Quốc Minh</span>
+        <span class="member-chip"><strong>2410060274</strong> · Lê Hoàng Huy</span>
+        <span class="member-chip"><strong>2410060294</strong> · Cao Minh Tiến</span>
+        <span class="member-chip"><strong>2410060220</strong> · Nguyễn Minh Tiến</span>
+        <span class="member-chip"><strong>2410060257</strong> · Đoàn Tuấn Minh</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="btnFetchApi">
+          ⚡ Kiểm tra Serverless API (/api/status)
+        </button>
+        <a class="btn btn-ghost" href="#quiz-section">
+          🎯 Trắc nghiệm IaaS / PaaS / SaaS
+        </a>
+      </div>
+    </section>
+
+    <!-- CARD 1: LIVE SERVERLESS API MONITOR -->
+    <section class="card" id="serverless-section">
+      <div class="card-header">
+        <div>
+          <span class="kicker">LIVE CLOUD TELEMETRY</span>
+          <h2>Giám sát Vercel Edge &amp; Serverless Function</h2>
+        </div>
+        <div class="latency-badge" id="latencyBadge">Độ trễ: -- ms</div>
+      </div>
+
+      <p class="card-desc">
+        Nhấn nút kiểm tra để gửi yêu cầu HTTP thực tế tới endpoint <code>/api/status</code> chạy trên máy chủ Serverless của Vercel.
+      </p>
+
+      <div class="metrics-grid" id="metricsGrid">
+        <div class="metric-box">
+          <div class="metric-label">Vercel Region (Edge PoP)</div>
+          <div class="metric-value" id="mRegion">—</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Môi trường triển khai</div>
+          <div class="metric-value" id="mEnv">—</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Runtime / Node.js</div>
+          <div class="metric-value" id="mNode">—</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Giờ máy chủ (VN)</div>
+          <div class="metric-value" id="mTime">—</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Nhánh Git &amp; Commit</div>
+          <div class="metric-value mono" id="mGit">—</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Vị trí truy cập (Edge Header)</div>
+          <div class="metric-value" id="mVisitor">—</div>
+        </div>
+      </div>
+
+      <div class="status-note" id="apiStatusNote">
+        Sẵn sàng kiểm tra kết nối tới Serverless API...
+      </div>
+    </section>
+
+    <!-- CARD 2: CI/CD PIPELINE VISUALIZER -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <span class="kicker">QUY TRÌNH TRIỂN KHAI THỰC TẾ</span>
+          <h2>Luồng tự động hóa Git → Vercel CI/CD</h2>
+        </div>
+        <button class="btn btn-sm" id="btnSimulateCicd">▶ Mô phỏng quá trình Deploy</button>
+      </div>
+
+      <div class="pipeline" id="pipelineSteps">
+        <div class="step active" data-step="0">
+          <div class="step-num">01</div>
+          <div class="step-title">Code Local</div>
+          <div class="step-desc">Chỉnh sửa HTML/JS &amp; API trên VS Code</div>
+        </div>
+        <div class="step" data-step="1">
+          <div class="step-num">02</div>
+          <div class="step-title">Git Push</div>
+          <div class="step-desc">Đẩy commit lên GitHub repository</div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-num">03</div>
+          <div class="step-title">Auto Build</div>
+          <div class="step-desc">Webhook kích hoạt Vercel tự build</div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step-num">04</div>
+          <div class="step-title">Edge CDN</div>
+          <div class="step-desc">Phân phối toàn cầu &amp; bật HTTPS</div>
+        </div>
+        <div class="step" data-step="4">
+          <div class="step-num">05</div>
+          <div class="step-title">Live URL</div>
+          <div class="step-desc">Sẵn sàng truy cập từ mọi thiết bị</div>
+        </div>
+      </div>
+      <div class="pipeline-log mono" id="pipelineLog">
+        Nhấn "Mô phỏng quá trình Deploy" để xem các bước tự động của Vercel.
+      </div>
+    </section>
+
+    <!-- CARD 3: INTERACTIVE QUIZ FOR CLASSROOM Q&A -->
+    <section class="card" id="quiz-section">
+      <div class="card-header">
+        <div>
+          <span class="kicker">TƯƠNG TÁC LỚP HỌC · BÀI 8</span>
+          <h2>Ôn nhanh mô hình Cloud (IaaS – PaaS – SaaS)</h2>
+        </div>
+        <div class="score-pill" id="quizScore">Điểm: 0 / 3</div>
+      </div>
+      <div id="quizContainer" class="quiz-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>HUTECH · Đại học Công nghệ TP.HCM · TRI THỨC – ĐẠO ĐỨC – SÁNG TẠO</span>
+      <span>Deployed on <strong>▲ Vercel</strong></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

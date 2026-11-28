@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Demo-Course",
+          "value": "HUTECH-CongCu-MoiTruong-PTPM-Bai8"
+        }
+      ]
+    }
+  ]
+}

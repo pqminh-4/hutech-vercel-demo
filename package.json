@@ -1,0 +1,10 @@
+{
+  "name": "hutech-cloud-vercel-demo",
+  "version": "1.0.0",
+  "description": "Mini Web App Demo triển khai Cloud PaaS (Vercel) - Môn Công cụ và Môi trường Phát triển Phần mềm (HUTECH)",
+  "private": true,
+  "scripts": {
+    "dev": "npx vercel dev",
+    "deploy": "npx vercel --prod"
+  }
+}
